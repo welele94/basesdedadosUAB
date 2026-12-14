@@ -1,0 +1,87 @@
+@startchen
+left to right direction
+entity CLIENTE {
+ id_cliente <<key>>
+ nome
+ email
+ telefone
+}
+entity EQUIPAMENTO {
+ numero_serie <<key>>
+ tipo
+ marca
+ modelo
+}
+entity ORDEM_REPARACAO {
+ id_ordem <<key>>
+ data_abertura
+ data_fecho
+ estado
+}
+entity INTERVENCAO <<weak>> {
+ num_intervencao <<key>>
+ descricao
+ data_intervencao
+}
+entity TECNICO {
+ id_tecnico <<key>>
+ nome
+ email
+}
+entity ESPECIALIDADE {
+ id_especialidade <<key>>
+ designacao
+}
+entity PECA {
+ id_peca <<key>>
+ descricao
+ preco_unitario
+ stock
+}
+entity FORNECEDOR {
+ id_fornecedor <<key>>
+ nome
+ nif
+}
+relationship POSSUI {
+}
+relationship ORIGINA {
+}
+relationship RESPONSAVEL {
+}
+relationship CONTEM <<identifying>> {
+}
+relationship AGRUPA {
+}
+relationship ORIENTA {
+}
+relationship PARTICIPA {
+ minutos_trabalhados
+ responsabilidade
+}
+relationship UTILIZA {
+ quantidade
+}
+relationship FORNECIDA_POR {
+ preco_compra
+ prazo_entrega_dias
+}
+POSSUI -(0,N)- CLIENTE
+POSSUI =(1,1)= EQUIPAMENTO
+ORIGINA -(0,N)- EQUIPAMENTO
+ORIGINA =(1,1)= ORDEM_REPARACAO
+RESPONSAVEL -(0,N)- TECNICO
+RESPONSAVEL =(1,1)= ORDEM_REPARACAO
+CONTEM -(0,N)- ORDEM_REPARACAO
+CONTEM =(1,1)= INTERVENCAO
+AGRUPA -(0,N)- ESPECIALIDADE
+AGRUPA =(1,1)= TECNICO
+ORIENTA -(0,N)- TECNICO : orientador
+ORIENTA -(0,1)- TECNICO : orientado
+PARTICIPA =(1,N)= INTERVENCAO
+PARTICIPA -(0,N)- TECNICO
+UTILIZA -(0,N)- INTERVENCAO
+UTILIZA -(0,N)- PECA
+FORNECIDA_POR =(1,N)= PECA
+FORNECIDA_POR -(0,N)- FORNECEDOR
+@endchen
