@@ -1,8 +1,11 @@
 # Questão 3 — Normalização e auditoria
 
 ## 3.a
-Chaves candidatas: (id_ordem, num_intervencao, id_tecnico) e (id_ordem, num_intervencao, email_tecnico).
-A relação está na 1FN, pois os atributos são atómicos, mas existem dependências parciais de atributos não primos, violando a 2FN.
+**Chaves candidatas:** (id_ordem, num_intervencao, id_tecnico) e (id_ordem, num_intervencao, email_tecnico).
+
+**Forma normal:** 1FN.
+
+**Justificação:** Os atributos são atómicos, mas a relação não cumpre a 2FN, pois data_intervencao depende apenas de (id_ordem, num_intervencao), uma parte de ambas as chaves candidatas.
 
 ## 3.b
 Dependências parciais: (id_ordem, num_intervencao) → data_intervencao; id_tecnico → nome_tecnico, id_especialidade, nome_especialidade (também determinadas por email_tecnico).
