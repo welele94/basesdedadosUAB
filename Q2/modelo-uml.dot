@@ -23,7 +23,7 @@ INTERVENCAO -- INTERVENCAO_PECA [taillabel="1",headlabel="0..*"];
 PECA -- INTERVENCAO_PECA [taillabel="1",headlabel="0..*"];
 PECA -- PECA_FORNECEDOR [taillabel="1",headlabel="1..*"];
 FORNECEDOR -- PECA_FORNECEDOR [taillabel="1",headlabel="0..*"];
-TECNICO -- TECNICO [taillabel="orientador 0..1",headlabel="orientado 0..*",labeldistance=2.5];
+TECNICO:nw -- TECNICO:sw [taillabel="orientador 0..1",headlabel="orientado 0..*",labeldistance=3.5,labelangle=0];
  note [shape=note, label="Regras adicionais (não garantidas por PK/FK):\lEstado: aberta, em_reparacao, concluida ou cancelada.\lNão auto-orientação.\lCada intervenção tem pelo menos um técnico; cada peça tem pelo menos um fornecedor.\lOrdem concluída: responsável participa em pelo menos uma intervenção da própria ordem.\lA regra mantém-se após alterações ou eliminações.\l"];
  {rank=sink; note;}
 }
