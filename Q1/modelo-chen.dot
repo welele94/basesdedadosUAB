@@ -1,5 +1,5 @@
 graph RepairHub {
- graph [layout=neato, overlap=true, splines=line, bgcolor=white, outputorder=edgesfirst, pad=0.3];
+ graph [layout=neato, overlap=true, splines=line, bgcolor=white, outputorder=nodesfirst, pad=0.3];
  node [fontname="Arial", fontsize=12, pin=true]; edge [fontname="Arial", fontsize=11];
 C [shape=box, label="CLIENTE", pos="3.300,12.150!", peripheries=1];
 Ca0 [shape=ellipse,label=<<U>id_cliente</U>>,pos="-0.536,13.905!"]; C -- Ca0;
@@ -17,7 +17,7 @@ Oa1 [shape=ellipse,label="data_abertura",pos="5.610,7.425!"]; O -- Oa1;
 Oa2 [shape=ellipse,label="data_fecho (opcional)",pos="5.610,6.210!"]; O -- Oa2;
 Oa3 [shape=ellipse,label="estado",pos="5.610,4.995!"]; O -- Oa3;
 I [shape=box, label="INTERVENCAO", pos="19.800,6.750!", peripheries=2];
-Ia0 [shape=ellipse,label=<num_intervencao<BR/><FONT POINT-SIZE="9">chave parcial</FONT>>,pos="17.242,8.438!"]; I -- Ia0;
+Ia0 [shape=ellipse,label="num_intervencao",pos="17.242,8.438!"]; I -- Ia0;
 Ia1 [shape=ellipse,label="descricao",pos="19.800,8.438!"]; I -- Ia1;
 Ia2 [shape=ellipse,label="data_intervencao",pos="22.358,8.438!"]; I -- Ia2;
 T [shape=box, label="TECNICO", pos="15.675,2.025!", peripheries=1];
@@ -66,4 +66,5 @@ R6responsabilidade [shape=ellipse,label="responsabilidade",pos="23.100,3.645!"];
 R7quantidade [shape=ellipse,label="quantidade",pos="23.925,5.400!"]; R7 -- R7quantidade;
 R8preco_compra [shape=ellipse,label="preco_compra",pos="31.350,10.125!"]; R8 -- R8preco_compra;
 R8prazo_entrega_dias [shape=ellipse,label="prazo_entrega_dias",pos="31.350,8.775!"]; R8 -- R8prazo_entrega_dias;
+ partialL [shape=point,width=0,height=0,label="",style=invis,pos="16.602,8.328000000000001!"]; partialR [shape=point,width=0,height=0,label="",style=invis,pos="17.882,8.328000000000001!"]; partialL -- partialR [style=dashed,penwidth=1,constraint=false];
 }
