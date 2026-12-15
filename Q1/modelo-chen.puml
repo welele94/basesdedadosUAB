@@ -3,7 +3,7 @@ left to right direction
 entity CLIENTE {
  id_cliente <<key>>
  nome
- email
+ "email (unico)" as email
  telefone
 }
 entity EQUIPAMENTO {
@@ -15,7 +15,7 @@ entity EQUIPAMENTO {
 entity ORDEM_REPARACAO {
  id_ordem <<key>>
  data_abertura
- data_fecho
+ "data_fecho (opcional)" as data_fecho
  estado
 }
 entity INTERVENCAO <<weak>> {
@@ -30,7 +30,7 @@ entity TECNICO {
 }
 entity ESPECIALIDADE {
  id_especialidade <<key>>
- designacao
+ "designacao (unica)" as designacao
 }
 entity PECA {
  id_peca <<key>>
@@ -41,7 +41,7 @@ entity PECA {
 entity FORNECEDOR {
  id_fornecedor <<key>>
  nome
- nif
+ "nif (unico)" as nif
 }
 relationship POSSUI {
 }
@@ -53,7 +53,7 @@ relationship CONTEM <<identifying>> {
 }
 relationship AGRUPA {
 }
-relationship ORIENTA {
+relationship "ORIENTA (orientador: 0,N; orientado: 0,1)" as ORIENTA {
 }
 relationship PARTICIPA {
  minutos_trabalhados
@@ -67,21 +67,21 @@ relationship FORNECIDA_POR {
  prazo_entrega_dias
 }
 POSSUI -(0,N)- CLIENTE
-POSSUI =(1,1)= EQUIPAMENTO
+POSSUI -(1,1)- EQUIPAMENTO
 ORIGINA -(0,N)- EQUIPAMENTO
-ORIGINA =(1,1)= ORDEM_REPARACAO
+ORIGINA -(1,1)- ORDEM_REPARACAO
 RESPONSAVEL -(0,N)- TECNICO
-RESPONSAVEL =(1,1)= ORDEM_REPARACAO
+RESPONSAVEL -(1,1)- ORDEM_REPARACAO
 CONTEM -(0,N)- ORDEM_REPARACAO
-CONTEM =(1,1)= INTERVENCAO
+CONTEM -(1,1)- INTERVENCAO
 AGRUPA -(0,N)- ESPECIALIDADE
-AGRUPA =(1,1)= TECNICO
-ORIENTA -(0,N)- TECNICO : orientador
-ORIENTA -(0,1)- TECNICO : orientado
-PARTICIPA =(1,N)= INTERVENCAO
+AGRUPA -(1,1)- TECNICO
+ORIENTA -(0,N)- TECNICO
+ORIENTA -(0,1)- TECNICO
+PARTICIPA -(1,N)- INTERVENCAO
 PARTICIPA -(0,N)- TECNICO
 UTILIZA -(0,N)- INTERVENCAO
 UTILIZA -(0,N)- PECA
-FORNECIDA_POR =(1,N)= PECA
+FORNECIDA_POR -(1,N)- PECA
 FORNECIDA_POR -(0,N)- FORNECEDOR
 @endchen
