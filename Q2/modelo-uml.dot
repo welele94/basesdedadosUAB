@@ -1,0 +1,29 @@
+graph RepairHubUML {
+ graph [layout=dot, rankdir=TB, splines=polyline, nodesep=0.65, ranksep=1.0, bgcolor=white, pad=0.3];
+ node [shape=record, fontname="Arial", fontsize=12]; edge [fontname="Arial", fontsize=11, labeldistance=1.8];
+CLIENTE [label="{CLIENTE|id_cliente : PK\lnome\lemail : UNIQUE\ltelefone\l}"];
+EQUIPAMENTO [label="{EQUIPAMENTO|numero_serie : PK\ltipo\lmarca\lmodelo\lid_cliente : FK\l}"];
+ORDEM_REPARACAO [label="{ORDEM_REPARACAO|id_ordem : PK\ldata_abertura\ldata_fecho : NULL\lestado\lid_tecnico : FK\lnumero_serie : FK\l}"];
+INTERVENCAO [label="{INTERVENCAO|id_ordem : PK, FK\lnum_intervencao : PK\ldescricao\ldata_intervencao\lPK (id_ordem, num_intervencao)\l}"];
+TECNICO [label="{TECNICO|id_tecnico : PK\lnome\lemail : UNIQUE\lid_especialidade : FK\lid_orientador : FK, NULL\l}"];
+ESPECIALIDADE [label="{ESPECIALIDADE|id_especialidade : PK\ldesignacao : UNIQUE\l}"];
+PECA [label="{PECA|id_peca : PK\ldescricao\lpreco_unitario\lstock\l}"];
+FORNECEDOR [label="{FORNECEDOR|id_fornecedor : PK\lnome\lnif : UNIQUE\l}"];
+INTERVENCAO_TECNICO [label="{INTERVENCAO_TECNICO|id_ordem : PK, FK1\lnum_intervencao : PK, FK1\lid_tecnico : PK, FK2\lminutos_trabalhados\lresponsabilidade\lPK (id_ordem, num_intervencao, id_tecnico)\lFK1 (id_ordem, num_intervencao) → INTERVENCAO\lFK2 (id_tecnico) → TECNICO\l}"];
+INTERVENCAO_PECA [label="{INTERVENCAO_PECA|id_ordem : PK, FK1\lnum_intervencao : PK, FK1\lid_peca : PK, FK2\lquantidade\lPK (id_ordem, num_intervencao, id_peca)\lFK1 (id_ordem, num_intervencao) → INTERVENCAO\lFK2 (id_peca) → PECA\l}"];
+PECA_FORNECEDOR [label="{PECA_FORNECEDOR|id_peca : PK, FK\lid_fornecedor : PK, FK\lpreco_compra\lprazo_entrega_dias\lPK (id_peca, id_fornecedor)\l}"];
+CLIENTE -- EQUIPAMENTO [taillabel="1",headlabel="0..*"];
+EQUIPAMENTO -- ORDEM_REPARACAO [taillabel="1",headlabel="0..*"];
+TECNICO -- ORDEM_REPARACAO [taillabel="1",headlabel="0..*"];
+ORDEM_REPARACAO -- INTERVENCAO [taillabel="1",headlabel="0..*"];
+ESPECIALIDADE -- TECNICO [taillabel="1",headlabel="0..*"];
+INTERVENCAO -- INTERVENCAO_TECNICO [taillabel="1",headlabel="1..*"];
+TECNICO -- INTERVENCAO_TECNICO [taillabel="1",headlabel="0..*"];
+INTERVENCAO -- INTERVENCAO_PECA [taillabel="1",headlabel="0..*"];
+PECA -- INTERVENCAO_PECA [taillabel="1",headlabel="0..*"];
+PECA -- PECA_FORNECEDOR [taillabel="1",headlabel="1..*"];
+FORNECEDOR -- PECA_FORNECEDOR [taillabel="1",headlabel="0..*"];
+TECNICO -- TECNICO [taillabel="orientador 0..1",headlabel="orientado 0..*",labeldistance=2.5];
+ note [shape=note, label="Regras adicionais (não garantidas por PK/FK):\lEstado: aberta, em_reparacao, concluida ou cancelada.\lNão auto-orientação.\lCada intervenção tem pelo menos um técnico; cada peça tem pelo menos um fornecedor.\lOrdem concluída: responsável participa em pelo menos uma intervenção da própria ordem.\lA regra mantém-se após alterações ou eliminações.\l"];
+ {rank=sink; note;}
+}
